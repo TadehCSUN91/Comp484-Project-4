@@ -1,0 +1,234 @@
+/* ===== Colors (CSUN red and black) ===== */
+:root {
+  --csun-red: #d22030;
+  --csun-dark: #1f1f1f;
+  --page: #f2efe9;
+  --correct: #3f8f3a;
+  --wrong: #d22030;
+}
+
+/* ===== Page layout ===== */
+body {
+  margin: 0;
+  background-color: var(--page);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--csun-dark);
+}
+
+/* Red title bar across the top */
+#titleBar {
+  background-color: var(--csun-red);
+  color: #fff;
+  text-align: center;
+  padding: 16px 10px 12px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+#titleBar h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+#byline {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Center the whole game on the page */
+#container {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 30px 20px;
+}
+
+/* White panel with rounded corners and a shadow */
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Left sidebar ===== */
+#sidebar {
+  width: 320px;
+  padding: 20px;
+}
+
+#sidebar h2 {
+  font-size: 18px;
+  margin: 0 0 12px 0;
+}
+
+#stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+#progress {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--csun-red);
+  margin-bottom: 10px;
+}
+
+#questionList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Dark bar for each question */
+.question {
+  background-color: var(--csun-dark);
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  padding: 5px 4px;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+
+/* Feedback lines under each question */
+.correct,
+.wrong {
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 3px 0;
+}
+
+.correct {
+  color: var(--correct);
+}
+
+.wrong {
+  color: var(--wrong);
+}
+
+/* Big score at the end */
+#finalScore {
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+  display: none;
+}
+
+/* ===== Buttons ===== */
+.bigBtn,
+.smallBtn {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+}
+
+.bigBtn {
+  background-color: var(--csun-red);
+  color: #fff;
+  font-size: 18px;
+  padding: 10px 26px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bigBtn:hover {
+  background-color: #a8141f;
+}
+
+.smallBtn {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px 0;
+  font-size: 14px;
+  background-color: #ebe7df;
+  color: var(--csun-dark);
+}
+
+.smallBtn:hover {
+  background-color: #ddd7cb;
+}
+
+#restartBtn {
+  display: none;
+  margin: 18px auto 0 auto;
+}
+
+/* ===== Map ===== */
+#mapWrapper {
+  position: relative;      /* lets the start screen sit on top of the map */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+#map {
+  width: 700px;
+  height: 650px;
+}
+
+/* Start screen covering the map until the player is ready */
+#startScreen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(31, 31, 31, 0.82);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#startScreen h2 {
+  font-size: 30px;
+  margin: 0 0 10px 0;
+}
+
+#startScreen p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+/* ===== Confetti canvas (covers the screen, ignores clicks) ===== */
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ===== Animations ===== */
+/* Shake the map when the answer is wrong */
+.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* Pop in the final score */
+.pop {
+  animation: pop 0.6s ease-out;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.3); opacity: 0; }
+  70%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}

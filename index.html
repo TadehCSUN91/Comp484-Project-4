@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSUN Map Quiz - Tadeh Bazikyan</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jQuery (allowed by the project requirements) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Title bar -->
+  <header id="titleBar">
+    <h1>CSUN Campus Map Quiz</h1>
+    <span id="byline">by Tadeh Bazikyan</span>
+  </header>
+
+  <div id="container">
+
+    <!-- Left side: questions, feedback, score and timer -->
+    <div id="sidebar" class="card">
+      <h2>Double click on the map the location of:</h2>
+
+      <div id="stats">
+        <span>Time: <strong id="timer">0.0</strong>s</span>
+        <span>Best: <strong id="highScore">--</strong></span>
+      </div>
+
+      <!-- Shows which question the player is on -->
+      <div id="progress">Press Start to begin</div>
+
+      <!-- Shows an outline around the current building (H key works too) -->
+      <button id="hintBtn" class="smallBtn" type="button">Show Hint (H)</button>
+
+      <!-- Questions and answers get added here by script.js -->
+      <ul id="questionList"></ul>
+
+      <!-- Final score shows here after the fifth question -->
+      <div id="finalScore"></div>
+
+      <button id="restartBtn" class="bigBtn" type="button">Play Again</button>
+    </div>
+
+    <!-- Right side: the Google Map, with the start screen on top of it -->
+    <div id="mapWrapper">
+      <div id="map"></div>
+
+      <div id="startScreen">
+        <h2>How well do you know CSUN?</h2>
+        <p>Find 5 campus buildings by double clicking on the map.<br>
+           Get all 5 right to set a best time.</p>
+        <button id="startBtn" class="bigBtn" type="button">Start Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti is drawn here on a perfect score -->
+  <canvas id="confetti"></canvas>
+
+  <script src="script.js"></script>
+  <!-- Google Maps API.
+       callback=initMap runs initMap() in script.js once the API loads. -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkLRh3zlAGpqRblfw8jQoVmLE7mG8Bs5s&callback=initMap">
+  </script>
+</body>
+</html>
